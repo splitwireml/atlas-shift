@@ -109,9 +109,15 @@ struct SettingsView: View {
                 }
             }
             Section("Automatic updates") {
-                Toggle("Check daily", isOn: Binding(get: { updates.checksAutomatically }, set: updates.setChecks))
+                // Explicit closures avoid a Swift 6.2 compiler crash when converting
+                // actor-isolated methods into Binding<Bool> setters.
+                Toggle("Check daily", isOn: Binding(
+                    get: { updates.checksAutomatically },
+                    set: { updates.setChecks($0) }
+                ))
                 Toggle("Download and install automatically", isOn: Binding(
-                    get: { updates.checksAutomatically && updates.installsAutomatically }, set: updates.setInstallation
+                    get: { updates.checksAutomatically && updates.installsAutomatically },
+                    set: { updates.setInstallation($0) }
                 ))
                 .disabled(!updates.checksAutomatically)
                 Text("Shift verifies signed updates and installs them when you quit. macOS may occasionally ask for permission.")
