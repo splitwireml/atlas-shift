@@ -33,3 +33,5 @@ jobs:
           export SHIFT_UPDATE_PUBLIC_KEY="$(cat Resources/Sparkle.pub)"
           ./scripts/bundle-app.sh
           codesign --verify --deep --strict "build/Atlas - Shift.app"
+          version=$(plutil -extract CFBundleShortVersionString raw Resources/Info.plist)
+          test "$("build/Atlas - Shift.app/Contents/MacOS/Shift" --version)" = "$version"

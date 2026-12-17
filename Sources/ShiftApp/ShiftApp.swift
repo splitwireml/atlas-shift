@@ -45,6 +45,11 @@ final class ShiftAppDelegate: NSObject, NSApplicationDelegate {
 @main
 enum ShiftAppMain {
     static func main() {
+        // Let distribution checks exercise the real loader without camera or UI access.
+        if CommandLine.arguments.dropFirst().first == "--version" {
+            print(Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "development")
+            return
+        }
         MainActor.assumeIsolated {
             let app = NSApplication.shared
             let delegate = ShiftAppDelegate()

@@ -42,18 +42,20 @@ public struct VisionPoseAnalyzer: Sendable {
             Self.signposter.endInterval("PoseAndFace", intervalState)
         }
 
-        let handler = ImageRequestHandler(box.pixelBuffer)
-        let bodyRequest = DetectHumanBodyPoseRequest()
-        let faceRequest = DetectFaceRectanglesRequest()
-        let (bodyObservations, faceObservations) = try await handler.perform(bodyRequest, faceRequest)
+        // The Swift overlay's HumanBodyPoseObservation.joint(for:) symbol is
+        // missing on macOS 15. Use the VN requests shared with the snapshot path.
+        let handler = VNImageRequestHandler(cvPixelBuffer: box.pixelBuffer)
+        let bodyRequest = VNDetectHumanBodyPoseRequest()
+        let faceRequest = VNDetectFaceRectanglesRequest()
+        try handler.perform([bodyRequest, faceRequest])
 
-        let primaryBody = selectPrimaryBody(from: bodyObservations)
-        let primaryFace = selectPrimaryFace(from: faceObservations)
+        let points = primaryJoints(from: bodyRequest.results ?? [])
+        let primaryFace = selectPrimaryFace(from: faceRequest.results ?? [])
 
         var pose3D: Pose3DSample?
         if include3D {
             let pose3DRequest = DetectHumanBodyPose3DRequest()
-            if let observations3D = try? await handler.perform(pose3DRequest),
+            if let observations3D = try? await ImageRequestHandler(box.pixelBuffer).perform(pose3DRequest),
                let primary3D = observations3D.first {
                 pose3D = map3DObservation(primary3D)
             }
@@ -63,41 +65,39 @@ public struct VisionPoseAnalyzer: Sendable {
 
         return BodyPoseSample(
             timestamp: timestamp,
-            nose: mapJoint(primaryBody?.joint(for: .nose)),
-            leftEye: mapJoint(primaryBody?.joint(for: .leftEye)),
-            rightEye: mapJoint(primaryBody?.joint(for: .rightEye)),
-            leftEar: mapJoint(primaryBody?.joint(for: .leftEar)),
-            rightEar: mapJoint(primaryBody?.joint(for: .rightEar)),
-            neck: mapJoint(primaryBody?.joint(for: .neck)),
-            leftShoulder: mapJoint(primaryBody?.joint(for: .leftShoulder)),
-            rightShoulder: mapJoint(primaryBody?.joint(for: .rightShoulder)),
+            nose: mapJoint(points[.nose]),
+            leftEye: mapJoint(points[.leftEye]),
+            rightEye: mapJoint(points[.rightEye]),
+            leftEar: mapJoint(points[.leftEar]),
+            rightEar: mapJoint(points[.rightEar]),
+            neck: mapJoint(points[.neck]),
+            leftShoulder: mapJoint(points[.leftShoulder]),
+            rightShoulder: mapJoint(points[.rightShoulder]),
             face: primaryFace.map(mapFace),
             pose3D: pose3D,
             poseLatencyMs: latencyMs
         )
     }
 
-    private func selectPrimaryBody(from observations: [HumanBodyPoseObservation]) -> HumanBodyPoseObservation? {
-        guard !observations.isEmpty else { return nil }
-        if observations.count == 1 { return observations[0] }
-        return observations.max { lhs, rhs in
-            bodyScore(lhs) < bodyScore(rhs)
+    private func primaryJoints(from observations: [VNHumanBodyPoseObservation])
+        -> [VNHumanBodyPoseObservation.JointName: VNRecognizedPoint] {
+        var best: [VNHumanBodyPoseObservation.JointName: VNRecognizedPoint] = [:]
+        var bestScore = -Double.infinity
+        for body in observations {
+            guard let joints = try? body.recognizedPoints(.all) else { continue }
+            var score = Double(body.confidence)
+            if let left = joints[.leftShoulder]?.location, let right = joints[.rightShoulder]?.location {
+                score += 2 * hypot(left.x - right.x, left.y - right.y)
+            }
+            if score > bestScore {
+                bestScore = score
+                best = joints
+            }
         }
+        return best
     }
 
-    private func bodyScore(_ observation: HumanBodyPoseObservation) -> Double {
-        let ls = observation.joint(for: .leftShoulder)
-        let rs = observation.joint(for: .rightShoulder)
-        let span: Double
-        if let ls, let rs {
-            span = Double(ls.distance(to: rs))
-        } else {
-            span = 0
-        }
-        return Double(observation.confidence) + span * 2.0
-    }
-
-    private func selectPrimaryFace(from observations: [FaceObservation]) -> FaceObservation? {
+    private func selectPrimaryFace(from observations: [VNFaceObservation]) -> VNFaceObservation? {
         guard !observations.isEmpty else { return nil }
         if observations.count == 1 { return observations[0] }
         return observations.max { lhs, rhs in
@@ -107,7 +107,7 @@ public struct VisionPoseAnalyzer: Sendable {
         }
     }
 
-    private func mapJoint(_ joint: Joint?) -> JointSample? {
+    private func mapJoint(_ joint: VNRecognizedPoint?) -> JointSample? {
         guard let joint else { return nil }
         return JointSample(
             point: Point2D(x: Double(joint.location.x), y: Double(joint.location.y)),
@@ -115,13 +115,13 @@ public struct VisionPoseAnalyzer: Sendable {
         )
     }
 
-    private func mapFace(_ face: FaceObservation) -> FaceSample {
+    private func mapFace(_ face: VNFaceObservation) -> FaceSample {
         FaceSample(
             boundingBoxWidth: Double(face.boundingBox.width),
             boundingBoxHeight: Double(face.boundingBox.height),
-            pitchRadians: face.pitch.converted(to: .radians).value,
-            yawRadians: face.yaw.converted(to: .radians).value,
-            rollRadians: face.roll.converted(to: .radians).value,
+            pitchRadians: face.pitch?.doubleValue ?? 0,
+            yawRadians: face.yaw?.doubleValue ?? 0,
+            rollRadians: face.roll?.doubleValue ?? 0,
             confidence: Double(face.confidence)
         )
     }

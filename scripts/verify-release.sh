@@ -19,6 +19,7 @@ ditto -x -k "$dir/$zip" "$temp"
 app="$temp/Atlas - Shift.app"
 codesign --verify --deep --strict "$app"
 bin="$app/Contents/MacOS/Shift"
+[[ "$("$bin" --version)" == "$release" ]]
 archs=" $(lipo -archs "$bin") "
 [[ "$archs" == *" arm64 "* && "$archs" == *" x86_64 "* ]]
 otool -arch arm64 -L "$bin" | grep -q libonnxruntime

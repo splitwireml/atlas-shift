@@ -12,7 +12,7 @@
   - `DailyLogStore` (`YYYY-MM-DD.json` timestamps and durations only) and `TraceRecording` JSONL replay
 - **`ShiftPose`** (`Lab/Sources/ShiftLab/Inference`) shares subject selection, ONNX models and relative-depth measurements with Shift Lab. The Apple silicon app bundle enables it for momentary snapshots.
 - **`ShiftVision`** (`Sources/ShiftVision`) manages camera and system integration.
-  - `VisionPoseAnalyzer`: Single-pass `DetectHumanBodyPoseRequest` + `DetectFaceRectanglesRequest` (plus optional Tier-2 `DetectHumanBodyPose3DRequest`), instrumented with `os_signpost`
+  - `VisionPoseAnalyzer`: Single-pass `VNDetectHumanBodyPoseRequest` + `VNDetectFaceRectanglesRequest` (plus optional Tier-2 `DetectHumanBodyPose3DRequest`), instrumented with `os_signpost`
   - `CameraCaptureActor`: Low-res (`640×480` or `.low`) `AVCaptureSession` dropping intermediate frames in O(1); frames stay in memory and capture stops immediately when paused, locked, asleep, or away
   - `CameraBusyMonitor`: CoreMediaIO `kCMIODevicePropertyDeviceIsRunningSomewhere` monitor for video calls
   - `SystemStateMonitor`: Screen lock, sleep/wake, Low Power Mode, IOKit battery state, and HID idle detection
