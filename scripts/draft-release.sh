@@ -14,5 +14,5 @@ commit=$(git rev-parse HEAD)
 ./scripts/verify-release.sh
 ./scripts/check-cask.sh "$release" "$dir/$zip"
 gh release create "v$release" --repo "$repo" --target "$commit" --draft \
-  --title "Atlas - Shift $release" --notes-file "releases/$release.md" \
+  --title "Atlas - Shift v$release" --notes-file "releases/$release.md" \
   "$dir/$zip" "$dir/$zip.sha256" "$dir/Atlas-Shift.dmg" "$dir/Atlas-Shift.dmg.sha256" "$dir/appcast.xml"

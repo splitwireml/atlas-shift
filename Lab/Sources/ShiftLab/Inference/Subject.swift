@@ -22,14 +22,14 @@ struct SubjectAnchor: Sendable {
         // a new passenger must not win just by having a larger face.
         let ranked = faces.indices.compactMap { i -> (index: Int, score: Double)? in
             let f = faces[i]
-            let offset = abs(f.midX-bounds.midX)/bounds.width
+            let offset = Double(abs(f.midX - bounds.midX) / bounds.width)
             guard offset < 0.34, f.width > bounds.width*0.055 else { return nil }
             if let prior {
                 let distance = hypot(f.midX-prior.nose.x, f.midY-prior.nose.y)/prior.span
                 guard distance < 0.36, (0.17...0.86).contains(f.width/prior.span) else { return nil }
                 return (i, 1-distance*2)
             }
-            return (i, f.width/(1+8*offset*offset))
+            return (i, Double(f.width) / (1 + 8 * offset * offset))
         }.sorted { $0.score > $1.score }
         guard let first = ranked.first,
               ranked.count == 1 || first.score > ranked[1].score*1.18 else { return nil }
