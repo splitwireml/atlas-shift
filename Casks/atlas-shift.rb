@@ -1,6 +1,6 @@
 cask "atlas-shift" do
-  version "0.2.1"
-  sha256 "3b15ffc4c81791dc80191b7532497dc9e6eb9aae502e74341ad953a723982c0e"
+  version "0.2.2"
+  sha256 "697fec2af5a3c6096fcc3d0059790705d5c1ab4a8c55199ad8cc2493cba33d26"
 
   url "https://github.com/splitwireml/atlas-shift/releases/download/v#{version}/Atlas-Shift-#{version}-macos.zip"
   name "Atlas - Shift"
