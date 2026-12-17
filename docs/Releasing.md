@@ -1,6 +1,6 @@
 # Publishing Atlas - Shift
 
-The app, [download site](../website) and release assets live in `splitwireml/atlas-shift`. Only [the cask](../Casks/atlas-shift.rb) goes to `splitwireml/homebrew-tap`.
+The app, [download site](../website) and release assets live in `splitwireml/atlas-shift`. The [Splitwire tap](https://github.com/splitwireml/homebrew-tap) maintains its own cask and update workflow.
 
 ## Signing
 
@@ -20,10 +20,16 @@ The default build is ad hoc signed. Sparkle signs the appcast and ZIP independen
 
 1. Set the next three-part marketing version and increase the integer build number in `Resources/Info.plist`. Add `releases/<version>.md`. Run the tests.
 2. Run `./scripts/package-release.sh`. It builds a universal app, signs the ZIP and feed, and packages the same bundle in the DMG. If notarization is configured the app is stapled before packaging. This step has no upload to GitHub.
-3. Review `dist/<version>/`. Update the cask version and SHA-256 using the **ZIP** checksum. Preserve these exact artifacts. Repackaging changes the checksum. Recheck with `./scripts/verify-release.sh`.
+3. Review `dist/<version>/`. Packaging updates [the local cask](../Casks/atlas-shift.rb) with the version and **ZIP** checksum. Include that change in the release commit. Preserve these exact artifacts. Repackaging changes the checksum. Recheck with `./scripts/verify-release.sh`.
 4. Commit the reviewed files and push to main. Run `./scripts/draft-release.sh` with GitHub CLI authenticated. It only uploads the DMG, ZIP, both checksum files and appcast to a draft at the pushed commit.
-5. In Actions, run **Verify and publish signed release** on main with the marketing version, without a leading v. It verifies the draft by default. Select **publish** to make the verified draft the latest public release. Do not modify a published version in place.
-6. Once the release is live, run `./scripts/publish-cask.sh <version>` with tap write access or use the **Publish Homebrew cask** action with `HOMEBREW_TAP_TOKEN` scoped to writing the tap contents. It checks the latest live ZIP against the cask, then updates just that file. No token is needed in Actions when publishing from the release Mac.
+5. After reviewing the draft, run `./scripts/publish-release.sh <version>` with the marketing version, without a leading v. The command waits for GitHub to verify and publish the draft, then requests an immediate Homebrew sync. If the release is already live, use `./scripts/publish-cask.sh <version>` to retry just the sync.
+6. To publish through GitHub instead, run **Verify and publish signed release** on main. It verifies the draft by default. Select **publish** to make it the latest public release. The tap picks it up automatically on its next check. Do not modify a published version in place.
+
+## Homebrew automation
+
+[Sync Atlas - Shift](https://github.com/splitwireml/homebrew-tap/actions/workflows/sync-atlas-shift.yml) runs in the tap repository at minutes 11 and 41 of each hour, and on manual request. It uses the tap's built-in GitHub Actions token. Shift needs no cross-repository secret. The tap verifies the signed feed, ZIP signature and SHA-256 before changing only the version and checksum in `Casks/atlas-shift.rb`. It rejects downgrades and changed archives under the same version.
+
+GitHub can [delay scheduled runs or disable the schedule after 60 days of repository inactivity](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#schedule). If the workflow is disabled, re-enable it in the tap’s Actions tab before publishing. The release Mac needs a GitHub CLI login with permission to run both workflows.
 
 The stable updater URL is [appcast.xml](https://github.com/splitwireml/atlas-shift/releases/latest/download/appcast.xml). It points to a version-specific ZIP. Never edit the feed after signing it. The [developer build](Development.md) uses a different key and loopback address.
 

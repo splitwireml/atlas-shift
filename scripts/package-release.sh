@@ -49,4 +49,5 @@ SHIFT_DMG="$stage/$dmg" ./scripts/package-dmg.sh --prebuilt
 )
 ./scripts/verify-release.sh "$stage"
 mv "$stage" "$dest"
+./scripts/check-cask.sh "$release" "$dest/$zip" --update
 echo "Ready for review at $dest"
