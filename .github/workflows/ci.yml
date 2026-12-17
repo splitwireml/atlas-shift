@@ -10,8 +10,10 @@ permissions:
 
 jobs:
   macos:
-    # Build with the Vision Swift API in the macOS 26 SDK. The app targets macOS 15.
-    runs-on: macos-26
+    # Test on the minimum supported system with the newer Vision SDK.
+    runs-on: macos-15
+    env:
+      DEVELOPER_DIR: /Applications/Xcode_26.3.app/Contents/Developer
     steps:
       - uses: actions/checkout@v4
         with:
