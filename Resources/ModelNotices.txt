@@ -1,0 +1,14 @@
+Atlas - Shift uses these ONNX models on Apple silicon.
+
+RTMPose-s, body7, 256 × 192 · OpenMMLab / MMPose
+https://github.com/open-mmlab/mmpose/tree/main/projects/rtmpose
+
+Depth Anything V2 Small · Depth Anything authors, ONNX Community conversion
+https://huggingface.co/onnx-community/depth-anything-v2-small
+
+MediaPipe Pose (BlazePose) · Google / OpenCV Zoo
+https://huggingface.co/opencv/pose_estimation_mediapipe
+
+See BlazePose-LICENSE in this folder for the Apache License 2.0.
+ONNX Runtime includes LICENSE and ThirdPartyNotices.txt.
+The update framework is covered by Sparkle-LICENSE.

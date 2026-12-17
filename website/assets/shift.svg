@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <defs>
+    <linearGradient id="squircleBg" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#313237"/>
+      <stop offset="45%" stop-color="#232428"/>
+      <stop offset="100%" stop-color="#17181B"/>
+    </linearGradient>
+
+    <linearGradient id="rimHighlight" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.24"/>
+      <stop offset="25%" stop-color="#FFFFFF" stop-opacity="0.06"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0.35"/>
+    </linearGradient>
+
+    <linearGradient id="arcGrad" x1="20%" y1="85%" x2="88%" y2="35%">
+      <stop offset="0%" stop-color="#CFD3D9"/>
+      <stop offset="42%" stop-color="#F4F6F8"/>
+      <stop offset="70%" stop-color="#FCE9CE"/>
+      <stop offset="100%" stop-color="#F4BE76"/>
+    </linearGradient>
+
+    <radialGradient id="amberGlow" cx="752" cy="512" r="140" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F4BE76" stop-opacity="0.36"/>
+      <stop offset="100%" stop-color="#F4BE76" stop-opacity="0"/>
+    </radialGradient>
+
+    <linearGradient id="centerDotGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#D4D7DD"/>
+    </linearGradient>
+  </defs>
+
+  <!-- macOS squircle body -->
+  <rect x="100" y="100" width="824" height="824" rx="186" ry="186" fill="url(#squircleBg)"/>
+  <rect x="101.5" y="101.5" width="821" height="821" rx="184.5" ry="184.5" fill="none" stroke="url(#rimHighlight)" stroke-width="3"/>
+
+  <!-- Subtle recessed track groove -->
+  <circle cx="512" cy="512" r="240" fill="none" stroke="#121316" stroke-width="64"/>
+  <circle cx="512" cy="512" r="272" fill="none" stroke="#FFFFFF" stroke-opacity="0.06" stroke-width="2"/>
+  <circle cx="512" cy="512" r="208" fill="none" stroke="#000000" stroke-opacity="0.35" stroke-width="2"/>
+
+  <!-- Warm leading tip halo -->
+  <circle cx="752" cy="512" r="140" fill="url(#amberGlow)"/>
+
+  <!-- Seamless 270-degree clockwise orbital arc (bottom -> left -> top -> right) -->
+  <path d="M 512 752 A 240 240 0 1 1 752 512"
+        fill="none"
+        stroke="url(#arcGrad)"
+        stroke-width="44"
+        stroke-linecap="round"/>
+
+  <!-- Serene luminous center indicator dot -->
+  <circle cx="512" cy="512" r="35" fill="#0B0C0E" fill-opacity="0.35" transform="translate(0 4)"/>
+  <circle cx="512" cy="512" r="34" fill="url(#centerDotGrad)"/>
+</svg>

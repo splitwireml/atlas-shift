@@ -1,0 +1,111 @@
+:root {
+  color-scheme: dark;
+  --bg: #111214;
+  --text: #f7f5f0;
+  --muted: #b4b4b8;
+  --amber: #ffc37b;
+  --line: #ffffff1a;
+  font: 16px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+}
+* { box-sizing: border-box }
+body, h1, h2, p, figure { margin: 0 }
+main { overflow: clip }
+.wrap { width: min(1100px, 88%); margin-inline: auto }
+a { color: inherit; text-decoration: none }
+a:hover, a:focus-visible { color: var(--amber) }
+button, a { transition: color .16s, background .16s }
+button { font: inherit; cursor: pointer; border: none; background: none }
+:focus-visible { outline: 3px solid var(--amber); outline-offset: 4px }
+header, footer, nav, .brand, .actions, .button, .version, .copy { display: flex; align-items: center }
+header, footer, .copy { justify-content: space-between }
+header { padding: 24px 0; border-bottom: 1px solid var(--line) }
+nav, .actions { gap: 30px; font-size: 15px; font-weight: 550 }
+nav, .actions > a + a { color: #d4d3d1 }
+.brand { gap: 9px; font-size: 21px; font-weight: 650; letter-spacing: -.045em }
+.brand span { color: #777; font-weight: 300 }
+.brand img { margin-right: 3px }
+.hero { display: grid; grid-template-columns: 1.1fr 1fr; align-items: center; padding: clamp(64px, 7vw, 100px) 0; gap: 5%; isolation: isolate }
+.version { width: fit-content; gap: 9px; font-size: 14px; color: var(--muted) }
+#version { color: var(--amber); font-weight: 600 }
+h1 { font-size: clamp(72px, 7.4vw, 104px); line-height: .99; margin: 23px 0 27px; letter-spacing: -.052em; font-weight: 660 }
+em { color: var(--amber); font-family: Georgia, "Times New Roman", serif; font-weight: 400; letter-spacing: -.05em }
+p { color: var(--muted) }
+.intro > p:not(.requirements) { max-width: 450px; font-size: clamp(18px, 1.55vw, 21px); letter-spacing: -.015em }
+.actions { margin: 33px 0 13px; white-space: nowrap }
+.button { padding: 15px 23px; border-radius: 13px; background: var(--amber); color: #231b13; font-size: 17px; gap: 10px; font-weight: 650; letter-spacing: -.018em }
+.button:hover, .button:focus-visible { background: #ffdaa9; color: #17120e }
+svg { fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round }
+.button svg { stroke-width: 2 }
+.requirements { font-size: 14px; color: #a4a3a2 }
+figure { display: grid; justify-items: center; position: relative; gap: 25px }
+.orbit, .orbit::before, .orbit::after { position: absolute; border-radius: 50%; pointer-events: none }
+.orbit {
+  z-index: -1; width: min(51vw, 635px); aspect-ratio: 1;
+  top: 44%; left: 50%; transform: translate(-50%, -50%);
+  background: radial-gradient(circle, #bf722823 5%, #ffb65d13 56%, transparent 70%);
+}
+.orbit::before, .orbit::after { content: "" }
+.orbit::before {
+  inset: 0;
+  background: repeating-conic-gradient(from 0deg, #ffcd963d 0deg .27deg, transparent .32deg 3deg);
+  mask-image: radial-gradient(closest-side, transparent 86%, #000 86.3% 89%, transparent 89.3%);
+}
+.orbit::after { inset: 10%; border: 1px solid #ffce9626; box-shadow: 0 0 0 58px #ffce9603, 0 0 0 59px #ffce960c }
+#preview { width: min(352px, 92%); height: auto; border-radius: 18px; box-shadow: 0 28px 60px -18px #000b, 0 0 0 1px #ffffff33 }
+figcaption { padding: 4px; background: #1c1d1f; border: 1px solid #ffffff17; border-radius: 100px }
+figcaption button, #copy { font-size: 13px; font-weight: 550; color: var(--muted); padding: 7px 14px; border-radius: 100px }
+button:hover { color: white }
+button[aria-pressed=true] { color: white; background: #3d3c3b }
+.details, .install { display: grid; gap: 6%; border-block-start: 1px solid var(--line) }
+.details { grid-template-columns: repeat(3, 1fr); padding: 52px 0 66px }
+.details svg { width: 26px; height: 26px; color: var(--amber); margin-bottom: 12px }
+h2 { font-size: 22px; line-height: 1.15; font-weight: 600; letter-spacing: -.03em; margin-bottom: 12px }
+.install { grid-template-columns: 1fr 1.35fr; gap: 11%; padding: 76px 0 }
+.install h2 { font-size: 48px; letter-spacing: -.055em }
+.install p { margin-bottom: 18px }
+.install a { color: var(--amber); text-decoration: underline; text-underline-offset: 4px; text-decoration-color: #ffc37b75 }
+.install a:hover { text-decoration-color: currentColor }
+details { border-bottom: 1px solid var(--line); scroll-margin-top: 24px }
+summary { cursor: pointer; padding-block: 18px; font-size: 18px; font-weight: 550 }
+summary:hover, summary::marker { color: var(--amber) }
+small { float: right; font-weight: 400; color: var(--muted); padding-top: 2px }
+.copy { gap: 10px; margin-bottom: 24px; padding: 10px 10px 10px 16px; border-radius: 12px; background: #252527 }
+code { font: 13px/1.65 "SF Mono", Menlo, monospace; overflow-wrap: anywhere }
+#copy { background: #ffffff12; color: var(--amber); border-radius: 8px }
+#copy:hover { background: #ffffff23 }
+.note, footer { font-size: 14px; color: #aaa9a7 }
+.note { margin-top: 24px }
+footer { padding: 28px 0 42px; border-top: 1px solid var(--line) }
+@media (max-width: 900px) {
+  .actions { gap: 16px }
+  .button { font-size: 15px; padding: 13px 16px }
+  .details, .install { gap: 4% }
+  .install { grid-template-columns: 1fr 1.4fr }
+}
+@media (max-width: 780px) {
+  .wrap { width: min(520px, 89%) }
+  header { padding: 16px 0 }
+  .brand { font-size: 17px; gap: 5px }
+  .brand img { width: 32px; height: 32px }
+  nav { gap: 15px; font-size: 13px }
+  .hero, .details, .install { grid-template-columns: 100%; gap: 36px; padding: 44px 0 }
+  .hero { gap: 50px }
+  h1 { margin: 18px 0 22px; font-size: clamp(60px, 15vw, 80px) }
+  .actions { margin-top: 24px }
+  .orbit { width: min(109vw, 545px) }
+  .details { padding-inline-start: 40px }
+  .details svg { position: absolute; margin-left: -40px }
+  .install { gap: 18px }
+  .install h2 { font-size: 38px }
+  figcaption button { padding: 7px 11px }
+  footer, .requirements { font-size: 13px }
+}
+@media (max-width: 390px) {
+  nav a:nth-child(2) { display: none }
+  .actions { gap: 12px; font-size: 13px }
+  .button { padding: 13px 11px; gap: 7px; font-size: 14px }
+  figcaption button { padding: 6px 9px; font-size: 12px }
+  footer { flex-wrap: wrap; gap: 12px }
+}

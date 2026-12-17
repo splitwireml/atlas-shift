@@ -1,0 +1,15 @@
+.build/
+.swiftpm/
+build/
+*.dmg
+.DS_Store
+*.xcuserstate
+DerivedData/
+
+dist/
+shift-macos-plan.md
+*.jsonl
+*.p12
+*.key
+.env
+.env.*

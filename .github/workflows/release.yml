@@ -1,0 +1,47 @@
+name: Verify and publish signed release
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Version of the signed draft (e.g. 0.2.1)
+        required: true
+        type: string
+      publish:
+        description: Publish as latest after verification
+        required: true
+        default: false
+        type: boolean
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  release:
+    if: github.ref == 'refs/heads/main'
+    runs-on: macos-15
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      VERSION: ${{ inputs.version }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Require draft for this commit
+        run: |
+          [[ "$VERSION" == "$(plutil -extract CFBundleShortVersionString raw Resources/Info.plist)" ]]
+          gh release view "v$VERSION" --json isDraft,isPrerelease,targetCommitish,assets > "$RUNNER_TEMP/draft.json"
+          jq -e '.isDraft and (.isPrerelease | not) and .targetCommitish == env.GITHUB_SHA and (.assets | length) == 5' "$RUNNER_TEMP/draft.json"
+      - name: Verify signed downloads
+        run: |
+          gh release download "v$VERSION" --dir "dist/$VERSION"
+          ./scripts/verify-release.sh
+          ./scripts/check-cask.sh "$VERSION" "dist/$VERSION/Atlas-Shift-$VERSION-macos.zip"
+      - name: Publish verified release
+        if: inputs.publish
+        run: gh release edit "v$VERSION" --draft=false --latest

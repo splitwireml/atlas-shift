@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111214">
+  <title>Atlas - Shift · A quiet movement reminder for Mac</title>
+  <meta name="description" content="Shift lives in your Mac menu bar. Get a gentle nudge after sitting still, with automatic movement detection and private, on-device camera checks.">
+  <link rel="icon" href="./assets/shift.svg">
+  <link rel="stylesheet" href="./style.css">
+  <script defer src="./site.js"></script>
+</head>
+<body id="top">
+  <header class="wrap">
+    <a class="brand" href="#top"><img src="./assets/shift.svg" alt="" width="42" height="42">Atlas <span>/</span> Shift</a>
+    <nav aria-label="Main">
+      <a href="#install">Install</a>
+      <a href="#privacy">Privacy</a>
+      <a href="https://github.com/splitwireml/atlas-shift">GitHub <span aria-hidden="true">↗</span></a>
+    </nav>
+  </header>
+  <main>
+    <section class="hero wrap">
+      <div class="intro">
+        <a class="version" href="https://github.com/splitwireml/atlas-shift/releases/latest">
+          <span id="version">Latest release</span><span aria-hidden="true">·</span> Release notes <span aria-hidden="true">↗</span>
+        </a>
+        <h1>Time for a<br><em>little shift.</em></h1>
+        <p>Deep in your work? Shift notices when you’ve been still for a while and gives you a gentle nudge. Move a little and the timer resets on its own.</p>
+        <div class="actions">
+          <a class="button" id="download" href="https://github.com/splitwireml/atlas-shift/releases/latest/download/Atlas-Shift.dmg">
+            <svg width="19" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg>
+            <span>Download for Mac</span>
+          </a>
+          <a href="#brew">Homebrew <span aria-hidden="true">↓</span></a>
+        </div>
+        <p class="requirements">macOS 15+ &nbsp;·&nbsp; Apple silicon &amp; Intel <span id="size"></span></p>
+      </div>
+      <figure>
+        <div class="orbit" aria-hidden="true"></div>
+        <img id="preview" src="./assets/still.png" width="704" height="850" alt="Shift menu showing 18 minutes still and today’s activity">
+        <figcaption hidden>
+          <button type="button" data-preview="still" aria-pressed="true">Tracking</button>
+          <button type="button" data-preview="nudged" aria-pressed="false">Nudge</button>
+          <button type="button" data-preview="light" aria-pressed="false">Light mode</button>
+        </figcaption>
+      </figure>
+    </section>
+    <section class="details wrap" id="privacy" aria-label="How Shift works">
+      <article>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/></svg>
+        <h2>Checks in briefly</h2>
+        <p>By default, Shift takes a quick camera reading every 15 seconds. After 30 minutes of stillness, you get one reminder.</p>
+      </article>
+      <article>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 4v3"/></svg>
+        <h2>Stays on your Mac</h2>
+        <p>Shift processes frames in memory and never saves or uploads them. Pause from the menu bar whenever you want.</p>
+      </article>
+      <article>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20v-7m5 7V5m6 15V9m5 11V3"/></svg>
+        <h2>Shows your week</h2>
+        <p>See how often you shifted, how many nudges you got and your longest still stretch. Switch to the seven-day view to spot patterns.</p>
+      </article>
+    </section>
+    <section class="install wrap" id="install">
+      <div>
+        <h2>Get Shift</h2>
+        <p>Open Shift from Applications, then look for the small dial in your menu bar. Allow camera access for movement detection and notifications for nudges.</p>
+        <a href="https://github.com/splitwireml/atlas-shift/releases/latest">All files and SHA-256 checksums ↗</a>
+      </div>
+      <div class="methods">
+        <details id="dmg" open>
+          <summary>Disk image <small>DMG</small></summary>
+          <p><a href="https://github.com/splitwireml/atlas-shift/releases/latest/download/Atlas-Shift.dmg" id="dmg-link">Download the disk image</a>, open it, then drag Atlas - Shift into Applications.</p>
+        </details>
+        <details id="brew">
+          <summary>Homebrew <small>Terminal</small></summary>
+          <p>Run this command in Terminal.</p>
+          <div class="copy"><code>brew install --cask splitwireml/tap/atlas-shift</code><button hidden type="button" id="copy" aria-live="polite">Copy</button></div>
+          <p>If Homebrew requests trust, review the <a href="https://github.com/splitwireml/homebrew-tap/blob/main/Casks/atlas-shift.rb">cask</a> before following its prompt.</p>
+        </details>
+        <details id="zip">
+          <summary>Direct archive <small>ZIP</small></summary>
+          <p><a href="https://github.com/splitwireml/atlas-shift/releases/latest" id="zip-link">Get the macOS ZIP on GitHub</a>, unzip it and move Atlas - Shift into Applications.</p>
+        </details>
+        <p class="note">This build is ad hoc signed and hasn’t been notarized by Apple. If macOS blocks it, verify the source and checksum, then review <a href="https://support.apple.com/en-us/102445">Apple’s instructions</a> before opening it.</p>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap">
+    <span>Atlas - Shift for macOS</span>
+    <a href="https://github.com/splitwireml/atlas-shift/issues">Report an issue ↗</a>
+  </footer>
+</body>
+</html>
