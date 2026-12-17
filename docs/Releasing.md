@@ -4,7 +4,7 @@ The app, [download site](../website) and release assets live in `splitwireml/atl
 
 ## Signing
 
-Use an Apple silicon Mac with Swift 6, a macOS 15 or later SDK and the release key in Keychain. Sparkle uses the account `com.atlas.shift.release`. The app and verifier pin the public key in [Resources/Sparkle.pub](../Resources/Sparkle.pub). Keep a secure backup of the private key outside the repository. Never regenerate or change it for a routine release. A different key will break updates for existing installations.
+Use an Apple silicon Mac with Swift 6, the macOS 26 SDK or later and the release key in Keychain. Sparkle uses the account `com.atlas.shift.release`. The app and verifier pin the public key in [Resources/Sparkle.pub](../Resources/Sparkle.pub). Keep a secure backup of the private key outside the repository. Never regenerate or change it for a routine release. A different key will break updates for existing installations.
 
 For a new distribution channel only, generate its initial key and store the public half with the project.
 

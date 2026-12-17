@@ -50,6 +50,6 @@ Camera frames stay in memory and are never saved or uploaded. Activity history i
 
 ## Development
 
-With Swift 6 and the macOS 15 SDK or later, run `swift test` and `./scripts/bundle-app.sh`. The local app is created at `build/Atlas - Shift.app`.
+With Swift 6 and the macOS 26 SDK or later, run `swift test` and `./scripts/bundle-app.sh`. The local app is created at `build/Atlas - Shift.app`.
 
 [Developer guide](docs/Development.md) · [Shift Lab](Lab/README.md) · [Release guide](docs/Releasing.md) · [Model credits](Resources/ModelNotices.txt)

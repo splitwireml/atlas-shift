@@ -22,7 +22,7 @@ Avoid moving the laptop or changing camera zoom. With a tight crop the app may o
 
 ## Rebuild and check
 
-From the repository root on an Apple silicon Mac with macOS 15+ and Swift 6:
+From the repository root on an Apple silicon Mac with Swift 6 and the macOS 26 SDK or later, run
 
 ```sh
 ./scripts/build-lab.sh --test
